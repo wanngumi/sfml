@@ -1,0 +1,7 @@
+compile sfml with
+mkdir build
+cd build
+cmake ..
+cmake --build .
+cmake --install . --prefix C:\WannGumi\dev\deps
+

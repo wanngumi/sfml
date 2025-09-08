@@ -12,33 +12,33 @@ int main(int argc, char *argv[])
     while (window.isOpen())
     {
         // check all the window's events that were triggered since the last iteration of the loop
-        // while (const std::optional event = window.pollEvent())
-        // {
-        //     // "close requested" event: we close the window
-        //     if (event->is<sf::Event::Closed>())
-        //         window.close();
-        // }
-
-        sf::Event event;
-        while (window.pollEvent(event)) // Process all pending events
+        while (const std::optional event = window.pollEvent())
         {
-            if (event.type == sf::Event::Closed)
-            {
+            // "close requested" event: we close the window
+            if (event->is<sf::Event::Closed>())
                 window.close();
-            }
-            // Handle other event types here (e.g., keyboard input, mouse clicks)
-            else if (event.type == sf::Event::KeyPressed)
-            {
-                if (event.key.code == sf::Keyboard::Escape)
-                {
-                    window.close();
-                }
-            }
         }
+
+        // sf::Event event;
+        // while (window.pollEvent(event)) // Process all pending events
+        // {
+        //     if (event.type == sf::Event::Closed)
+        //     {
+        //         window.close();
+        //     }
+        //     // Handle other event types here (e.g., keyboard input, mouse clicks)
+        //     else if (event.type == sf::Event::KeyPressed)
+        //     {
+        //         if (event.key.code == sf::Keyboard::Escape)
+        //         {
+        //             window.close();
+        //         }
+        //     }
+        // }
 
         // window.clear();
         // Draw game elements here
-        window.display();
+        // window.display();
     }
 
     // sf::RenderWindow window(sf::VideoMode(200, 200), "SFML works!");

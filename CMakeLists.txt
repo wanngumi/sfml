@@ -1,28 +1,24 @@
 cmake_minimum_required(VERSION 4.0.0)
 
-project(sfml)
+project(sfmlapp)
 
-# ERROR libsfml-window-s.a(WindowImpl.cpp.obj) undefined reference to std::__throw_bad_array_new_length()
-# mighe need to change compiler
 # set(CMAKE_VERBOSE_MAKEFILE ON)
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
-add_compile_definitions(SFML_STATIC)
-# add_link_options(-static-libstdc++)
 
-add_executable(sfml main.cpp)
-target_link_libraries(sfml
-    PRIVATE
-    sfml-graphics-s
-    sfml-window-s
-    sfml-system-s
-    opengl32
-    gdi32
-    winmm
-)
-# target_link_libraries(sfml
+list(APPEND CMAKE_PREFIX_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../deps/lib/cmake")
+set(SFML_STATIC_LIBRARIES ON)
+find_package(SFML 3 COMPONENTS Graphics Window System REQUIRED)
+
+add_executable(sfmlapp main.cpp)
+target_link_libraries(sfmlapp PRIVATE SFML::Graphics)
+
+# target_link_libraries(sfmlapp
 #     PRIVATE
-#     sfml-graphics
-#     sfml-window
-#     sfml-system
+#     sfml-graphics-s
+#     sfml-window-s
+#     sfml-system-s
+#     opengl32
+#     gdi32
+#     winmm
 # )
